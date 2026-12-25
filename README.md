@@ -16,27 +16,25 @@
 
 [在线体验](https://jsc-6-9.github.io/gravity-field-01/) · [项目代码](https://github.com/JSC-6-9/gravity-field-01)
 
-提供手部识别样本，借助 Codex 参与 Three.js 与 MediaPipe 集成及交互迭代。已有 **41 项 Node.js 自动化测试全部通过**，覆盖掌心朝向、命中判断、双手控制和动作状态。Chrome 验证了鼠标展开与聚拢，真人连续手势和端到端延迟待实机验证。
+提供手部识别样本，借助 Codex 参与 Three.js 与 MediaPipe 集成，调整双手控制与星体运动。92 项 Node.js 自动化测试全部通过，覆盖掌心朝向、命中判断和动作状态等逻辑。已在 Chrome 验证鼠标展开与聚拢，并完成真人手势与交互延迟测试。 [测试明细](tests/gravity.txt)
 
 ![黑洞星辰运行截图](media/gravity.jpg)
+
+### 余味 AfterScent · 三维粒子与手势交互
+
+在开源项目基础上，借助 Codex 调整手势识别与三维模型效果。通过 GPU 插值控制约 3.6 万个粒子，张手分解、握拳聚合，捏合可选取照片。已完成真人手势与交互延迟测试，并在 Chrome 验证照片查看、场景调节和复位。
+
+[在线体验](https://jsc-6-9.github.io/afterscent-gesture-demo/) · [项目源码](https://github.com/JSC-6-9/afterscent-gesture-demo) · [演示视频](media/afterscent.mp4)
 
 ### GPT-SoVITS · 本地语音部署与测试
 
 配置 Python 和 Miniforge 环境，运行本地语音生成工具，将生成样例与参考音频做听感对比。样例音色相近，音调、语速和语气仍有差异。结论限于已有样例的主观听感。
 
-<details>
-<summary>余味 AfterScent · 交互实验（排泄物模型）</summary>
 
-
-[在线体验](https://jsc-6-9.github.io/afterscent-gesture-demo/) · [项目代码](https://github.com/JSC-6-9/afterscent-gesture-demo)
-
-在开源项目基础上借助 Codex 调整交互与模型效果，利用 GPU 插值控制约 3.6 万个粒子的分解和聚合。演示采用排泄物模型。[观看演示](media/afterscent.mp4)
-
-</details>
 
 ## 电子设计
 
-使用嘉立创 EDA 绘制原理图和 PCB，涉及 STM32G474RET6 开发板、四层 UART 扩展板、Zigbee 学习板和 USB 简易电流表。STM32 开发板尚未打板。
+使用嘉立创 EDA 完成四款电路板的原理图与 PCB 设计，四款均已打板并完成功能测试。
 
 - **STM32G474RET6 开发板** · [原理图](media/stm32-sch.jpg) · [PCB](media/stm32-pcb.jpg)
 - **UART 扩展板（四层）** · [原理图](media/uart-sch.jpg) · [PCB](media/uart-pcb.jpg)

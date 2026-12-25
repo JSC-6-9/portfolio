@@ -1,0 +1,562 @@
+TAP version 13
+# Subtest: mirror and cover cropping
+ok 1 - mirror and cover cropping
+  ---
+  duration_ms: 2.1813
+  type: 'test'
+  ...
+# Subtest: drifting stars start outside the portrait if clear space is available
+ok 2 - drifting stars start outside the portrait if clear space is available
+  ---
+  duration_ms: 4.2359
+  type: 'test'
+  ...
+# Subtest: steady open, slow rebound, then fist and burst
+ok 3 - steady open, slow rebound, then fist and burst
+  ---
+  duration_ms: 1.6567
+  type: 'test'
+  ...
+# Subtest: no burst after lost fist
+ok 4 - no burst after lost fist
+  ---
+  duration_ms: 0.2851
+  type: 'test'
+  ...
+# Subtest: crossing and detector reordering preserve IDs
+ok 5 - crossing and detector reordering preserve IDs
+  ---
+  duration_ms: 1.0147
+  type: 'test'
+  ...
+# Subtest: mouse can catch a fast throw across frames and throwing out of view removes it
+ok 6 - mouse can catch a fast throw across frames and throwing out of view removes it
+  ---
+  duration_ms: 1.8898
+  type: 'test'
+  ...
+# Subtest: irregular timestamps yield a stable release velocity
+ok 7 - irregular timestamps yield a stable release velocity
+  ---
+  duration_ms: 1.8483
+  type: 'test'
+  ...
+# Subtest: fold, remove one hand, explode again over sky
+ok 8 - fold, remove one hand, explode again over sky
+  ---
+  duration_ms: 1.5691
+  type: 'test'
+  ...
+# Subtest: brief mid-fold occlusion holds progress and reopening reverses it
+ok 9 - brief mid-fold occlusion holds progress and reopening reverses it
+  ---
+  duration_ms: 0.6941
+  type: 'test'
+  ...
+# Subtest: losing hands midway unwinds without resetting the universe
+ok 10 - losing hands midway unwinds without resetting the universe
+  ---
+  duration_ms: 0.6063
+  type: 'test'
+  ...
+# Subtest: near-contact overlap merges only with a remaining hand near the midpoint
+ok 11 - near-contact overlap merges only with a remaining hand near the midpoint
+  ---
+  duration_ms: 0.6489
+  type: 'test'
+  ...
+# Subtest: slow continuous motion also finishes the fold
+ok 12 - slow continuous motion also finishes the fold
+  ---
+  duration_ms: 3.8691
+  type: 'test'
+  ...
+# Subtest: two hands merely passing through the frame do not trigger compression
+ok 13 - two hands merely passing through the frame do not trigger compression
+  ---
+  duration_ms: 0.4825
+  type: 'test'
+  ...
+# Subtest: a forward tap binds the fingertip, not the palm
+ok 14 - a forward tap binds the fingertip, not the palm
+  ---
+  duration_ms: 6.7076
+  type: 'test'
+  ...
+# Subtest: steady touch works while passing over a star does not
+ok 15 - steady touch works while passing over a star does not
+  ---
+  duration_ms: 0.6574
+  type: 'test'
+  ...
+# Subtest: palm, curled fingers and fists no longer acquire stars
+ok 16 - palm, curled fingers and fists no longer acquire stars
+  ---
+  duration_ms: 0.3744
+  type: 'test'
+  ...
+# Subtest: moving quickly launches without waiting for release, with signed velocity
+ok 17 - moving quickly launches without waiting for release, with signed velocity
+  ---
+  duration_ms: 0.6404
+  type: 'test'
+  ...
+# Subtest: a single jump and reversal do not launch
+ok 18 - a single jump and reversal do not launch
+  ---
+  duration_ms: 0.3217
+  type: 'test'
+  ...
+# Subtest: gap clears velocity and disappearance returns to drift
+ok 19 - gap clears velocity and disappearance returns to drift
+  ---
+  duration_ms: 0.3106
+  type: 'test'
+  ...
+# Subtest: retracted finger puts down without launching
+ok 20 - retracted finger puts down without launching
+  ---
+  duration_ms: 0.2907
+  type: 'test'
+  ...
+# Subtest: two pointing hands can control different stars simultaneously
+ok 21 - two pointing hands can control different stars simultaneously
+  ---
+  duration_ms: 0.3788
+  type: 'test'
+  ...
+# Subtest: sparse tracking at 10 Hz can still launch on a sustained flick
+ok 22 - sparse tracking at 10 Hz can still launch on a sustained flick
+  ---
+  duration_ms: 0.4122
+  type: 'test'
+  ...
+# Subtest: folding index toward palm cannot launch a star
+ok 23 - folding index toward palm cannot launch a star
+  ---
+  duration_ms: 0.3794
+  type: 'test'
+  ...
+# Subtest: short stroke immediately after binding releases before the hand stops
+ok 24 - short stroke immediately after binding releases before the hand stops
+  ---
+  duration_ms: 0.2376
+  type: 'test'
+  ...
+# Subtest: preceding stationary samples do not dilute a short flick
+ok 25 - preceding stationary samples do not dilute a short flick
+  ---
+  duration_ms: 0.2533
+  type: 'test'
+  ...
+# Subtest: one fast sampled stroke confirmed by a stationary endpoint launches
+ok 26 - one fast sampled stroke confirmed by a stationary endpoint launches
+  ---
+  duration_ms: 1.1788
+  type: 'test'
+  ...
+# Subtest: a diagonal swipe tolerates one ambiguous pointing classification
+ok 27 - a diagonal swipe tolerates one ambiguous pointing classification
+  ---
+  duration_ms: 0.3638
+  type: 'test'
+  ...
+# Subtest: steady slow motion and subtle jitter stay attached
+ok 28 - steady slow motion and subtle jitter stay attached
+  ---
+  duration_ms: 0.3695
+  type: 'test'
+  ...
+# Subtest: a fast whole-hand sweep launches immediately before leaving the camera
+ok 29 - a fast whole-hand sweep launches immediately before leaving the camera
+  ---
+  duration_ms: 0.2147
+  type: 'test'
+  ...
+# Subtest: five tips lock the nearest star, which follows hand movement in both zoom poses
+ok 30 - five tips lock the nearest star, which follows hand movement in both zoom poses
+  ---
+  duration_ms: 1.2467
+  type: 'test'
+  ...
+# Subtest: sudden hand acceleration throws the normal size star
+ok 31 - sudden hand acceleration throws the normal size star
+  ---
+  duration_ms: 0.4293
+  type: 'test'
+  ...
+# Subtest: sudden hand acceleration throws the enlarged star
+ok 32 - sudden hand acceleration throws the enlarged star
+  ---
+  duration_ms: 0.2521
+  type: 'test'
+  ...
+# Subtest: sustained fist shatters zoom without throwing
+ok 33 - sustained fist shatters zoom without throwing
+  ---
+  duration_ms: 0.5048
+  type: 'test'
+  ...
+# Subtest: palm overlap, fists and one noisy frame do not lock
+ok 34 - palm overlap, fists and one noisy frame do not lock
+  ---
+  duration_ms: 0.2512
+  type: 'test'
+  ...
+# Subtest: brief loss keeps zoom, prolonged loss releases
+ok 35 - brief loss keeps zoom, prolonged loss releases
+  ---
+  duration_ms: 0.315
+  type: 'test'
+  ...
+# Subtest: landmark loss needs a displaced palm patch in zoom
+ok 36 - landmark loss needs a displaced palm patch in zoom
+  ---
+  duration_ms: 12.4914
+  type: 'test'
+  ...
+# Subtest: landmark loss needs a displaced palm patch in held
+ok 37 - landmark loss needs a displaced palm patch in held
+  ---
+  duration_ms: 2.7225
+  type: 'test'
+  ...
+# Subtest: compact tips beyond knuckles differ from curled tips inside palm
+ok 38 - compact tips beyond knuckles differ from curled tips inside palm
+  ---
+  duration_ms: 0.731
+  type: 'test'
+  ...
+# Subtest: another hand cannot catch a thrown star with five tips
+ok 39 - another hand cannot catch a thrown star with five tips
+  ---
+  duration_ms: 0.3736
+  type: 'test'
+  ...
+# Subtest: another hand cannot catch a thrown star with the index finger
+ok 40 - another hand cannot catch a thrown star with the index finger
+  ---
+  duration_ms: 0.2177
+  type: 'test'
+  ...
+# Subtest: a single fast interval after five-tip acquisition is sufficient
+ok 41 - a single fast interval after five-tip acquisition is sufficient
+  ---
+  duration_ms: 0.2024
+  type: 'test'
+  ...
+# Subtest: accelerating short steps launch in pose true
+ok 42 - accelerating short steps launch in pose true
+  ---
+  duration_ms: 0.3595
+  type: 'test'
+  ...
+# Subtest: accelerating short steps launch in pose false
+ok 43 - accelerating short steps launch in pose false
+  ---
+  duration_ms: 0.3372
+  type: 'test'
+  ...
+# Subtest: whole-hand throw survives loss of pointing pose
+ok 44 - whole-hand throw survives loss of pointing pose
+  ---
+  duration_ms: 0.2464
+  type: 'test'
+  ...
+# Subtest: five-tip bunch must not arm the black hole
+ok 45 - five-tip bunch must not arm the black hole
+  ---
+  duration_ms: 0.1633
+  type: 'test'
+  ...
+# Subtest: steady palm tolerates a small dip in openness
+ok 46 - steady palm tolerates a small dip in openness
+  ---
+  duration_ms: 0.2711
+  type: 'test'
+  ...
+# Subtest: one side palm can acquire and carry the nearest planet without enlarging it
+ok 47 - one side palm can acquire and carry the nearest planet without enlarging it
+  ---
+  duration_ms: 0.6204
+  type: 'test'
+  ...
+# Subtest: finger selection survives turning sideways, handedness flip, and a short dropout
+ok 48 - finger selection survives turning sideways, handedness flip, and a short dropout
+  ---
+  duration_ms: 0.368
+  type: 'test'
+  ...
+# Subtest: two opposing side palms do not arm one-handed pickup
+ok 49 - two opposing side palms do not arm one-handed pickup
+  ---
+  duration_ms: 0.3585
+  type: 'test'
+  ...
+# Subtest: sideways carry preserves an enlarged planet and ignores a stationary wrist turn
+ok 50 - sideways carry preserves an enlarged planet and ignores a stationary wrist turn
+  ---
+  duration_ms: 0.3011
+  type: 'test'
+  ...
+# Subtest: a horizontal open hand has a side support point
+ok 51 - a horizontal open hand has a side support point
+  ---
+  duration_ms: 0.2787
+  type: 'test'
+  ...
+# Subtest: wrist flick launches with a nearly stationary palm -1
+ok 52 - wrist flick launches with a nearly stationary palm -1
+  ---
+  duration_ms: 1.3014
+  type: 'test'
+  ...
+# Subtest: wrist flick launches with a nearly stationary palm 1
+ok 53 - wrist flick launches with a nearly stationary palm 1
+  ---
+  duration_ms: 0.3102
+  type: 'test'
+  ...
+# Subtest: finger extension and slow wrist roll do not count as throws
+ok 54 - finger extension and slow wrist roll do not count as throws
+  ---
+  duration_ms: 0.2812
+  type: 'test'
+  ...
+# Subtest: perspective follows apparent palm size in held
+ok 55 - perspective follows apparent palm size in held
+  ---
+  duration_ms: 0.8321
+  type: 'test'
+  ...
+# Subtest: perspective follows apparent palm size in zoom
+ok 56 - perspective follows apparent palm size in zoom
+  ---
+  duration_ms: 0.6898
+  type: 'test'
+  ...
+# Subtest: perspective follows apparent palm size in side
+ok 57 - perspective follows apparent palm size in side
+  ---
+  duration_ms: 1.3255
+  type: 'test'
+  ...
+# Subtest: forward movement off axis does not launch on radial displacement
+ok 58 - forward movement off axis does not launch on radial displacement
+  ---
+  duration_ms: 0.5449
+  type: 'test'
+  ...
+# Subtest: small depth noise is ignored and release freezes perspective control
+ok 59 - small depth noise is ignored and release freezes perspective control
+  ---
+  duration_ms: 0.3952
+  type: 'test'
+  ...
+# Subtest: a fist only destroys the selected star and the fragment burst expires
+ok 60 - a fist only destroys the selected star and the fragment burst expires
+  ---
+  duration_ms: 0.9271
+  type: 'test'
+  ...
+# Subtest: a brief fist and a tracking gap cannot crush a controlled planet
+ok 61 - a brief fist and a tracking gap cannot crush a controlled planet
+  ---
+  duration_ms: 0.1775
+  type: 'test'
+  ...
+# Subtest: circling a floating planet turns it without dragging or throwing it
+ok 62 - circling a floating planet turns it without dragging or throwing it
+  ---
+  duration_ms: 1.0096
+  type: 'test'
+  ...
+# Subtest: turning over protects a selected star and rejects a noisy front estimate
+ok 63 - turning over protects a selected star and rejects a noisy front estimate
+  ---
+  duration_ms: 0.2712
+  type: 'test'
+  ...
+# Subtest: the palm rotating around stationary fingertips is not a launch
+ok 64 - the palm rotating around stationary fingertips is not a launch
+  ---
+  duration_ms: 0.2619
+  type: 'test'
+  ...
+# Subtest: a stretched thumb protects a cupped palm, a full fist crushes at the hand
+ok 65 - a stretched thumb protects a cupped palm, a full fist crushes at the hand
+  ---
+  duration_ms: 0.2615
+  type: 'test'
+  ...
+# Subtest: a wrapped planet survives a short occlusion without inheriting a throw
+ok 66 - a wrapped planet survives a short occlusion without inheriting a throw
+  ---
+  duration_ms: 0.1539
+  type: 'test'
+  ...
+# Subtest: consistent motion gets a bounded lead without changing measured coordinates
+ok 67 - consistent motion gets a bounded lead without changing measured coordinates
+  ---
+  duration_ms: 1.2433
+  type: 'test'
+  ...
+# Subtest: direction changes and reacquisition never extrapolate a stale swipe
+ok 68 - direction changes and reacquisition never extrapolate a stale swipe
+  ---
+  duration_ms: 0.2341
+  type: 'test'
+  ...
+# Subtest: flight with drag and spin is independent of render cadence
+ok 69 - flight with drag and spin is independent of render cadence
+  ---
+  duration_ms: 4.2155
+  type: 'test'
+  ...
+# Subtest: a large planet and its trail finish leaving the viewport before removal
+ok 70 - a large planet and its trail finish leaving the viewport before removal
+  ---
+  duration_ms: 1.0538
+  type: 'test'
+  ...
+# Subtest: curled index can reach around a planet while middle finger and palm stay behind
+ok 71 - curled index can reach around a planet while middle finger and palm stay behind
+  ---
+  duration_ms: 0.8759
+  type: 'test'
+  ...
+# Subtest: finger-selected and compact targets remain visible
+ok 72 - finger-selected and compact targets remain visible
+  ---
+  duration_ms: 0.1589
+  type: 'test'
+  ...
+# Subtest: a closer free hand occludes more distant stars
+ok 73 - a closer free hand occludes more distant stars
+  ---
+  duration_ms: 0.1501
+  type: 'test'
+  ...
+# Subtest: two hands share one depth draw and leave raw tracking intact
+ok 74 - two hands share one depth draw and leave raw tracking intact
+  ---
+  duration_ms: 1.7883
+  type: 'test'
+  ...
+# Subtest: the controlling hand can cover the entire disk with the back of the hand
+ok 75 - the controlling hand can cover the entire disk with the back of the hand
+  ---
+  duration_ms: 0.3128
+  type: 'test'
+  ...
+# Subtest: a depth spike cannot double the width of a finger
+ok 76 - a depth spike cannot double the width of a finger
+  ---
+  duration_ms: 0.1428
+  type: 'test'
+  ...
+# Subtest: refresh pacing at 60, 120 and 144 Hz
+ok 77 - refresh pacing at 60, 120 and 144 Hz
+  ---
+  duration_ms: 2.7066
+  type: 'test'
+  ...
+# Subtest: adaptive rendering ignores CPU stalls, backs off and recovers
+ok 78 - adaptive rendering ignores CPU stalls, backs off and recovers
+  ---
+  duration_ms: 0.4519
+  type: 'test'
+  ...
+# Subtest: Left palm activates
+ok 79 - Left palm activates
+  ---
+  duration_ms: 1.8216
+  type: 'test'
+  ...
+# Subtest: Left back rejected
+ok 80 - Left back rejected
+  ---
+  duration_ms: 0.3569
+  type: 'test'
+  ...
+# Subtest: Right palm activates
+ok 81 - Right palm activates
+  ---
+  duration_ms: 0.2148
+  type: 'test'
+  ...
+# Subtest: Right back rejected
+ok 82 - Right back rejected
+  ---
+  duration_ms: 0.1927
+  type: 'test'
+  ...
+# Subtest: 3D camera projection, hit test and sprite center agree across depths
+ok 83 - 3D camera projection, hit test and sprite center agree across depths
+  ---
+  duration_ms: 25.7983
+  type: 'test'
+  ...
+# Subtest: rolling a palm changes disk orientation, keeping the sphere on the palm
+ok 84 - rolling a palm changes disk orientation, keeping the sphere on the palm
+  ---
+  duration_ms: 8.7582
+  type: 'test'
+  ...
+# Subtest: a wrapping finger stays intact across the surface and moves behind as a unit
+ok 85 - a wrapping finger stays intact across the surface and moves behind as a unit
+  ---
+  duration_ms: 0.8863
+  type: 'test'
+  ...
+# Subtest: a finger wholly inside the silhouette does not leave a detached tip
+ok 86 - a finger wholly inside the silhouette does not leave a detached tip
+  ---
+  duration_ms: 0.1728
+  type: 'test'
+  ...
+# Subtest: foreshortening is removed from apparent palm size
+ok 87 - foreshortening is removed from apparent palm size
+  ---
+  duration_ms: 0.2246
+  type: 'test'
+  ...
+# Subtest: depth rejects one scale spike and follows sustained push and pull
+ok 88 - depth rejects one scale spike and follows sustained push and pull
+  ---
+  duration_ms: 0.3136
+  type: 'test'
+  ...
+# Subtest: wrist turns rotate the globe; translation carries it without losing the grip
+ok 89 - wrist turns rotate the globe; translation carries it without losing the grip
+  ---
+  duration_ms: 0.3828
+  type: 'test'
+  ...
+# Subtest: sideways palm leaves 0.8 radii between the palm and the surface
+ok 90 - sideways palm leaves 0.8 radii between the palm and the surface
+  ---
+  duration_ms: 0.2472
+  type: 'test'
+  ...
+# Subtest: cropped hand scale is bounded and front-facing carry follows translation
+ok 91 - cropped hand scale is bounded and front-facing carry follows translation
+  ---
+  duration_ms: 0.1638
+  type: 'test'
+  ...
+# Subtest: a flat open palm does not cut a strip through the globe
+ok 92 - a flat open palm does not cut a strip through the globe
+  ---
+  duration_ms: 0.0974
+  type: 'test'
+  ...
+1..92
+# tests 92
+# suites 0
+# pass 92
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 213.6696
