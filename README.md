@@ -45,6 +45,7 @@
 
 ## 视频作品
 
+- [《夏日列车与星海》](media/summer-train.mp4) · 27.5 秒
 - [《NightDuel · 真人与火柴人对战》](media/nightduel.mp4)将真人动作、火柴人动画和打击特效合成。
 - [《当我用 AI 剪辑 AI 制作的视频》](media/edit.mp4)展示 AI 辅助剪辑过程和成片。
 
