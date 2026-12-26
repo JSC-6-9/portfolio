@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>卷积实验室 · 信号与系统</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182e3c;font:15px/1.7 system-ui,sans-serif}main,header{width:min(1060px,93%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:68px;border-bottom:1px solid #d5deda;font-weight:700}header svg{vertical-align:middle;margin-right:10px}a{color:#08796f;text-decoration:none;font-size:14px}h1{font-size:clamp(30px,4vw,44px);margin:24px 0 3px;letter-spacing:-1px}p{margin:0 0 20px;color:#536774}article,aside,section{background:white;border:1px solid #dae2df;border-radius:18px;padding:23px}article{min-width:0}aside{background:#132f40;color:white;border:0}.grid{display:grid;grid-template-columns:2.2fr 1fr;gap:16px}h2{font-size:18px;margin:0 0 14px}small{font-size:13px;font-weight:500}canvas{width:100%;height:157px;display:block}.key{font-size:14px;font-weight:bold}.key span{display:inline-block;margin-right:14px}.key i{display:inline-block;width:10px;height:10px;background:currentColor;border-radius:2px;margin-right:5px}.eq{font:italic 20px Georgia,serif}.strip{background:#eef6f3;padding:10px 14px;border-radius:10px;margin-top:10px;font-size:14px}hr{border:none;border-top:1px solid #ffffff35;margin:19px 0}button,select{font:inherit;cursor:pointer;border:1px solid #ccd8d7;background:white;color:#173649;border-radius:9px;padding:9px 15px}button:hover{border-color:#0c9382}button:active{transform:translateY(1px)}aside button{background:#264556;border:0;color:white}button.primary{background:#087b70;color:white;border:0}aside button.primary{background:#7de4c8;color:#103747;font-weight:bold;flex:1}input{width:100%;accent-color:#77debf;margin:14px 0;cursor:pointer}output,big{font:600 23px ui-monospace,monospace}big{font-size:40px;color:#84efd4}aside small{color:#bed3de}aside .row{margin-top:6px}.range{margin-top:-10px!important}section{margin:16px 0}summary{font-weight:bold;font-size:18px;cursor:pointer}details p{margin:12px 0}table{width:100%;text-align:center;font-size:14px;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e4e9ea}tr.on,button.on{background:#d8f6ee;color:#07594e}#answers,form{display:flex;gap:9px;flex-wrap:wrap}#answers button{flex:1;min-width:70px}#note,#status{margin:12px 0 0;color:#08675f}footer{text-align:center;color:#647884;font-size:13px;margin:24px}select{max-width:100%}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:10px}article,aside,section{padding:14px}canvas{height:125px}.key{font-size:12px}.key span{margin-right:8px}h1{margin-top:14px}header{height:54px}p{font-size:14px;margin-bottom:12px}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:17px}aside>div:first-child,aside>div:nth-child(3),aside>div:last-child{grid-column:1/-1}aside hr{display:none}aside>div:first-child{display:flex;align-items:center;justify-content:space-between}big{font-size:28px}aside .row{margin-top:3px}aside>div:last-child{margin-top:12px}td,th{padding:6px 1px;font-size:12px}.strip{margin-top:4px;padding:7px}output{font-size:18px}}
+</style>
+<header><div><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#087b70"/><path d="M4 19H10L14 8L20 28L25 16L28 19H32" fill="none" stroke="white" stroke-width="2.5"/></svg>信号与系统</div><a href="#quiz">随堂练习 ↓</a></header>
+<main><h1>看懂卷积，从重叠开始</h1><p>拖动时间 t，观察两个单位高度的矩形脉冲。它们重叠的面积，就是此刻的卷积值。</p>
+<div class="grid"><article>
+<div class="key"><span style="color:#008679"><i></i>固定 x(τ)</span><span style="color:#d06423"><i></i>移动 h(t−τ)</span><span style="color:#5557b8"><i></i>重叠区域</span></div>
+<canvas id="topChart" aria-label="两脉冲的重叠区域"></canvas>
+<div class="row"><b>卷积输出 y(t)</b><small id="phase"></small></div><canvas id="bottomChart" aria-label="卷积函数及当前值"></canvas>
+<div id="calc" class="strip"></div></article>
+<aside><div><small>当前输出　y(t)</small><div><big id="val"></big></div></div><hr>
+<div><div class="row"><label for="t">时间 t</label><output id="ot"></output></div><input id="t" type="range" min="-1" max="7" step=".05" value="1.5"><div class="row range"><small>−1</small><small>7</small></div></div>
+<div><div class="row"><label for="a">宽度 A</label><output id="oa"></output></div><input id="a" type="range" min=".5" max="3" step=".25" value="2"></div>
+<div><div class="row"><label for="b">宽度 B</label><output id="ob"></output></div><input id="b" type="range" min=".5" max="3" step=".25" value="2"></div>
+<div class="row"><button id="play" class="primary">▶ 自动演示</button><button id="reset">重置</button></div></aside></div>
+<section><details open><summary>公式推导 · 积分上下限怎么确定？</summary>
+<p>① 设 x(τ) 在 [0, A] 上为 1，h(τ) 在 [0, B] 上为 1，其余位置均为 0。</p>
+<p>② 将 h 翻转再平移。由 0 ≤ t − τ ≤ B，得到 t − B ≤ τ ≤ t。两段信号相乘，只有公共区间内的乘积为 1。</p>
+<div class="eq">y(t) = ∫<sub>−∞</sub><sup>+∞</sup> x(τ) h(t − τ) dτ</div>
+<p>③ 左端点 L = max(0, t − B)，右端点 R = min(A, t)。当 R > L 时，积分等于 R − L，否则为 0。</p>
+<div class="strip" id="work"></div><p>把时间分成四段，就能看出曲线的形状。试着让 A 和 B 不相等，看看峰顶有什么变化。</p>
+<table><thead><tr><th>阶段</th><th>当前参数下的时间范围</th><th>y(t)</th></tr></thead><tbody id="rows"></tbody></table>
+</details></section>
+<section id="quiz"><div class="row"><h2>随堂练习</h2><b id="num"></b></div><p id="q"></p><div id="answers"></div><p id="note" aria-live="polite"></p><button id="next" hidden class="primary"></button></section>
+<section><h2>学完后，哪一步还想再听一遍？</h2><form id="feedback"><select aria-label="学习反馈" id="choice"><option>都理解了</option><option>翻转与平移</option><option>确定积分上下限</option><option>判断输出形状</option></select><button class="primary" id="send">保存反馈</button></form><p id="status" aria-live="polite"></p></section>
+<footer>信号与系统　/　连续时间卷积　·　AI 辅助制作</footer></main>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>+x.toFixed(2),teal='#008679',orange='#d06423',purple='#5557b8';
+let timer
+function render(){
+let [t,a,b]=['t','a','b'].map(k=>{let v=+$(k).value;$('o'+k).textContent=v.toFixed(2);return v})
+let l=Math.max(0,t-b),r=Math.min(a,t),v=Math.max(0,r-l),m=Math.min(a,b),M=Math.max(a,b),s=a+b
+let i=t<=0||t>=s?3:t<m?0:t<=M?1:2
+$('val').textContent=v.toFixed(2)
+$('phase').textContent=['重叠增大',a==b?'达到峰值':'完全覆盖','重叠减小','重叠面积为零'][i]
+$('calc').textContent='x 的区间 [0, '+a+']　∩　h 的移动区间 ['+fmt(t-b)+', '+t+']'+(r>l?'　=　['+fmt(l)+', '+fmt(r)+']':r==l?'　仅端点相接':'　无交集')
+$('work').textContent='t = '+t+' 时，L = '+fmt(l)+'，R = '+fmt(r)+'。因此 y(t) = max(0, '+fmt(r-l)+') = '+fmt(v)
+$('rows').innerHTML=[['上升','0 < t < '+m,'t'],[m==M?'峰值':'平台',m==M?'t = '+m:m+' ≤ t ≤ '+M,m],['下降',M+' < t < '+s,s+' − t'],['零值','t ≤ 0 或 t ≥ '+s,0]].map((z,j)=>'<tr class="'+(i==j?'on':'')+'"><td>'+z.join('</td><td>')+'</td></tr>').join('')
+for(let top of [true,false]){
+let el=$(top?'topChart':'bottomChart'),w=el.clientWidth,h=el.clientHeight,d=devicePixelRatio,c=el.getContext('2d');el.width=w*d;el.height=h*d;c.scale(d,d)
+let start=top?Math.min(-1,Math.floor(t-b)):-1,X=x=>24+(x-start)*(w-48)/(7-start),Y=y=>h-27-y*(h-51)/(top?1:Math.max(2,m)),base=Y(0)
+function path(points,color,width=1,fill=false){c.beginPath();for(let [x,y] of points)c.lineTo(X(x),Y(y));c.strokeStyle=c.fillStyle=color;c.lineWidth=width;fill?c.fill():c.stroke()}
+function label(txt,x,y){c.fillStyle='#5b7180';c.font='12px system-ui';c.textAlign='center';c.fillText(txt,x,y)}
+for(let n=start;n<=7;n++){path([[n,0],[n,top?1:Math.max(2,m)]],n?'#e0e9eb':'#98acb4');label(n,X(n),base+18)}
+for(let n=1;n<=(top?1:Math.max(2,m));n++){path([[start,n],[7,n]],'#e0e9eb');label(n,10,Y(n)+4)}
+path([[start,0],[7,0]],'#98acb4');label(top?'τ':'t',w-9,base+4)
+c.save();c.beginPath();c.rect(22,0,w-44,h);c.clip()
+if(top){
+function rect(x,y,color){let points=[[x,0],[x,1],[y,1],[y,0]];path(points,color+'21',1,true);path(points,color,2.6)}
+rect(0,a,teal);c.setLineDash([7,4]);rect(t-b,t,orange);c.setLineDash([])
+if(v>0){c.save();c.beginPath();c.rect(X(l),Y(1)+2,X(r)-X(l),base-Y(1)-2);c.clip();c.fillStyle='#dfdefb';c.fillRect(0,0,w,h);c.strokeStyle='#908ad7';for(let x=-h;x<w;x+=8){c.beginPath();c.moveTo(x,base);c.lineTo(x+h,base-h);c.stroke()}c.restore()}
+}else{
+let p=[[-1,0],[0,0],[m,m],[M,m],[s,0],[7,0]]
+path(p,purple+'18',1,true);path(p,purple,2.7);c.setLineDash([4,3]);path([[t,0],[t,Math.max(m,2)]],orange,1.6);c.setLineDash([])
+}c.restore()
+if(!top){c.beginPath();c.arc(X(t),Y(v),6,0,7);c.fillStyle=orange;c.fill();c.strokeStyle='white';c.lineWidth=2;c.stroke()}
+}}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ 自动演示'}
+$('play').onclick=()=>{if(timer)return stop();if(+$('t').value>=7)$('t').value=-1;$('play').textContent='Ⅱ 暂停';timer=setInterval(()=>{$('t').stepUp();render();if(+$('t').value>=7)stop()},65)}
+$('reset').onclick=()=>{stop();document.querySelectorAll('input').forEach(e=>e.value=e.defaultValue);render()}
+document.querySelectorAll('input').forEach(e=>e.oninput=()=>{stop();render()});window.onresize=render;render()
+let questions=[['当 B = 2，t = 3 时，h(t − τ) 在哪个区间为 1？',['[0, 2]','[1, 3]','[3, 5]'],1,'把 2 和 3 代入 [t − B, t]，得到 [1, 3]。'],['当 A = 2，B = 1，t = 2.5 时，卷积值是多少？',['0.5','1','1.5'],0,'[0, 2] 和 [1.5, 2.5] 重叠了 0.5。'],['当 A = 3，B = 1 时，输出曲线的平台持续多久？',['1','3','2'],2,'从 t = 1 到 t = 3，较窄的脉冲始终被覆盖，持续 2 个时间单位。']]
+let k=0;function ask(){let [q,opts,correct,why]=questions[k];$('num').textContent=(k+1)+' / 3';$('q').textContent=q;$('answers').replaceChildren();$('note').textContent='';$('next').hidden=true;opts.forEach((o,j)=>{let btn=document.createElement('button');btn.textContent=o;btn.onclick=()=>{let ok=j==correct;$('note').textContent=(ok?'答对了！':'再试一次。')+why;if(ok){btn.className='on';for(let e of $('answers').children)e.disabled=true;$('next').hidden=false;$('next').textContent=k==2?'已完成 · 再练一次':'下一题 →'}};$('answers').append(btn)})}
+$('next').onclick=()=>{k=(k+1)%3;ask()};ask()
+let live=location.protocol==='https:'&&/(^|\.)(getlivepage\.com|24haowan\.com)$/.test(location.hostname)
+$('status').textContent=live?'提交后，页面作者可查看你的选项。':'反馈仅保存在当前浏览器，不会上传。'
+if(live)$('send').textContent='提交反馈'
+else try{let old=localStorage.getItem('convolution-feedback');if(old)$('choice').value=old}catch{}
+$('feedback').onsubmit=async e=>{e.preventDefault();let choice=$('choice').value;$('send').disabled=true;try{if(live){let res=await fetch('./_data/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice})});if(res.status!=201)throw Error()}else localStorage.setItem('convolution-feedback',choice);$('status').textContent=(live?'已提交':'已保存到本机')+' · '+choice}catch{$('status').textContent=live?'提交失败，请稍后重试。':'浏览器不允许本地保存。'}finally{$('send').disabled=false}}
+</script></html>
